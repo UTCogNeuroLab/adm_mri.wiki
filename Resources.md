@@ -15,6 +15,6 @@
 [BIDS Brain Imaging Data Structure](https://bids.neuroimaging.io/) <br>
 [TACC Stampede 2 User Guide](https://portal.tacc.utexas.edu/user-guides/stampede2) <br>
 [Container-based Environments](http://www.repronim.org/coco2019-training/presentations/containers/presentation/#1)
-
+[Neuropythy](https://github.com/noahbenson/neurohackademy2019)
 
 
