@@ -1,4 +1,4 @@
-## Actigraphy Analysis
+## Actigraphy analysis
 1. Exporting Actiware files
 2. Processing
 3. Calculating circadian measures
