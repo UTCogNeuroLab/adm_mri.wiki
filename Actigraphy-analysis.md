@@ -29,4 +29,6 @@ Cleaned files will be output to folder labeled “new”
 
 ### Calculating circadian measures
 
-Run **CAR_measures.Rmd** script
+Run **CAR_measures.Rmd** script <br>
+
+For a description of these measures, see the [circadian measures](https://github.com/UTCogNeuroLab/AgingStudy/wiki/Circadian-measures) page. <br>
