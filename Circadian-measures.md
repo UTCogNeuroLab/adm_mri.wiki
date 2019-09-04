@@ -1,5 +1,3 @@
-## Circadian measures descriptions
-
 ### Nonparametric measures (Witting, 1990; Goncalves, 2014; Blume, 2016)
 * **Interdaily stability**: The strength of coupling of a rhythm to stable markers like sunlight. Varies between 0 (Gaussian noise) and 1 for perfect IS. (Higher = more stable) <br>
 * **Intradaily variability**: The frequency and extent of transitions between rest and activity. Varies between 0 for perfect sine wave and about 2 for Gaussian noise. (Higher = more fragmented) <br>
