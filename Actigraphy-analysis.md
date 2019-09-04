@@ -1,4 +1,6 @@
 ## Overview
+Actigraphy data is collected using Philips Respironics Actiwatch 2.0 (Bend, OR, USA) and sleep-wake scoring is carried out using Actiware 6.0. Data is collected continuously in zero-crossings mode for 10-14 days using 30 second epochs. <br>
+
 1. Exporting Actiware files
 2. Processing
 3. Calculating circadian measures
@@ -27,4 +29,4 @@ Cleaned files will be output to folder labeled “new”
 
 ### Calculating circadian measures
 
-More info coming soon.
+Run **CAR_measures.Rmd** script
