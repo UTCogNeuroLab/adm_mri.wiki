@@ -1,4 +1,4 @@
-# Preprocessing
+# Overview
 
 Using data collected on a Siemens Skyra 3T, we convert DICOMS to NIFTI, organize data into BIDS format, use MRIQC for quality analysis, and run fMRIprep for minimal preprocessing.
 
