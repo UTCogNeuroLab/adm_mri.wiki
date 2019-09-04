@@ -24,7 +24,7 @@ Download most recent sleep survey data to a raw csv from RedCap to `C:\Users\mem
 Run the python script “actigraph2.py” within `C:\Users\memlab\Desktop\actigraphData_Aging` 
 Open command prompt and type: <br><br>
 `cd Desktop\actigraphData_Aging` <br>
-`actigraph2.py` <br><br>
+`python actigraph2.py` <br><br>
 Cleaned files will be output to folder labeled “new” 
 
 ### Calculating circadian measures
