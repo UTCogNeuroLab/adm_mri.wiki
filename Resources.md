@@ -14,7 +14,7 @@
 [Basics of fMRI - Johns Hopkins University](https://www.coursera.org/learn/neuroscience-neuroimaging/lecture/mC6Om/basics-of-fmri) <br>
 [BIDS Brain Imaging Data Structure](https://bids.neuroimaging.io/) <br>
 [TACC Stampede 2 User Guide](https://portal.tacc.utexas.edu/user-guides/stampede2) <br>
-[Container-based Environments](http://www.repronim.org/coco2019-training/presentations/containers/presentation/#1)
+[Container-based Environments](http://www.repronim.org/coco2019-training/presentations/containers/presentation/#1) <br>
 [Neuropythy](https://github.com/noahbenson/neurohackademy2019)
 
 
