@@ -1,0 +1,20 @@
+## Git and GitHub
+[Introduction to Git and GitHub](https://elizabeth-dupre.com/git-course/) <br>
+[Mastering Markdown](https://guides.github.com/features/mastering-markdown/)
+
+## Data Science and Statistics
+[The Turing Way](https://the-turing-way.netlify.com/introduction/introduction) <br>
+[Inferential Statistical Analysis (Python)](https://www.coursera.org/learn/inferential-statistical-analysis-python) <br>
+[Statistics with R Specialization](https://www.coursera.org/specializations/statistics)
+
+## Data Visualization
+[Data Visualization with Python](https://github.com/KirstieJane/NH19-Visualization)
+
+## MRI
+[Basics of fMRI - Johns Hopkins University](https://www.coursera.org/learn/neuroscience-neuroimaging/lecture/mC6Om/basics-of-fmri) <br>
+[BIDS Brain Imaging Data Structure](https://bids.neuroimaging.io/) <br>
+[TACC Stampede 2 User Guide](https://portal.tacc.utexas.edu/user-guides/stampede2) <br>
+[Container-based Environments](http://www.repronim.org/coco2019-training/presentations/containers/presentation/#1)
+
+
+
