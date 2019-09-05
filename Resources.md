@@ -11,7 +11,9 @@
 [Data Visualization with Python](https://github.com/KirstieJane/NH19-Visualization)
 
 ## MRI
+[FSL for task fMRI - Mumford Brain Stats](https://www.youtube.com/playlist?list=PLB2iAtgpI4YHlH4sno3i3CUjCofI38a-3) <br>
 [Basics of fMRI - Johns Hopkins University](https://www.coursera.org/learn/neuroscience-neuroimaging/lecture/mC6Om/basics-of-fmri) <br>
+[Mean centering continuous covariates for group fMRI analysis](http://mumford.fmripower.org/mean_centering/) <br>
 [BIDS Brain Imaging Data Structure](https://bids.neuroimaging.io/) <br>
 [Neuropythy](https://github.com/noahbenson/neurohackademy2019)
 
