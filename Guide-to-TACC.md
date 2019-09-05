@@ -6,10 +6,10 @@ You will need your phone!
 ## Transfer files
 
 From local to TACC: <br>
-`scp /path/to/file username@stampede2.tacc.utexas.edu:/path/to/destination`
+`scp /path/to/local/file username@stampede2.tacc.utexas.edu:/path/to/tacc/destination`
 
 From TACC to local: <br>
-`scp username@stampede2.tacc.utexas.edu:/path/to/file ~/Desktop/`
+`scp username@stampede2.tacc.utexas.edu:/path/to/tacc/file /path/to/local/destination`
 
 You can also use Globus for transferring files to and from TACC.
 
