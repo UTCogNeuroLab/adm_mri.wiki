@@ -16,4 +16,5 @@
 <summary>Resources</summary>
 + <a href='https://github.com/UTCogNeuroLab/AgingStudy/wiki/Resources'>Resources</a> <br>
 + <a href='https://github.com/UTCogNeuroLab/AgingStudy/wiki/Guide-to-TACC'>Guide to TACC</a> <br>
++ <a href='https://github.com/UTCogNeuroLab/AgingStudy/wiki/Guide-to-GitHub'>Guide to GitHub</a> <br>
 </details>
