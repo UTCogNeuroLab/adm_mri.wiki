@@ -1,5 +1,3 @@
-# TACC Cheatsheet
-
 ## Log in
 `ssh username@stampede2.tacc.utexas.edu` <br>
 
