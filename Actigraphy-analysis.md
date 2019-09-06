@@ -10,12 +10,13 @@ Check the Export settings through **Tools > Options > Export**. Make sure the fo
 * 'Interval Type' Column
 * Database Friendly Column Names
 * Epoch-by-Epoch List <br>
+
 Click **Ok** <br>
 
 Then, go to **Tools > Text File Export Batch** <br>
 * Click **Next**
 * Click **Individual Export Text Files (.csv or .txt)** and set **Destination Folder** to `C:\Users\Memlab-admin\Actigraphy\old`, then click **Next**
-* Click **Select All* and then *deselect* duplicates and subjects without 'New Analysis', then click **Next**
+* Click **Select All** and then *deselect* duplicates and subjects without 'New Analysis', then click **Next**
 * Click **Finish**
 
 ### Processing
