@@ -6,26 +6,26 @@ Actigraphy data is collected using Philips Respironics Actiwatch 2.0 (Bend, OR, 
 3. Calculating circadian measures
 
 ### Exporting Actiware files
-Set Export settings through **Tools > Options > Export**. Make sure the following boxes are checked: <br>
+Check the Export settings through **Tools > Options > Export**. Make sure the following boxes are checked: <br>
 * 'Interval Type' Column
 * Database Friendly Column Names
-* Epoch-by-Epoch List
+* Epoch-by-Epoch List <br>
+Click **Ok** <br>
 
-Export data by using **Tools > Batch Export** <br>
-
-When exporting, make sure duplicate subject data files are not selected.
+Then, go to **Tools > Text File Export Batch** <br>
+* Click **Next**
+* Click **Individual Export Text Files (.csv or .txt)** and set **Destination Folder** to `C:\Users\Memlab-admin\Actigraphy\old`, then click **Next**
+* Click **Select All* and then *deselect* duplicates and subjects without 'New Analysis', then click **Next**
+* Click **Finish**
 
 ### Processing
+Make sure the Box Desktop app is running and that you are using a Mac computer. <br>
 
-Move data exported from redcap into a folder labeled “old” within `C:\Users\memlab\Desktop\actigraphData_Aging`
- 
-Download most recent sleep survey data to a raw csv from RedCap to `C:\Users\memlab\Desktop\actigraphData_Aging`. Must contain columns labelled ‘record_id’ and ‘actigraph_off’.
+Move data exported from redcap into the `/Box/UTCogNeuro/Aging Decision Making R01/Data/Actigraphy/raw` folder. <br>
 
-Run the python script “actigraph2.py” within `C:\Users\memlab\Desktop\actigraphData_Aging` 
-Open command prompt and type: <br><br>
-`cd Desktop\actigraphData_Aging` <br>
-`python actigraph2.py` <br><br>
-Cleaned files will be output to folder labeled “new” 
+Run **actigraphy3.py** script <br>
+
+Processed actigraphy files will be in `/Box/UTCogNeuro/Aging Decision Making R01/Data/Actigraphy/processed`.
 
 ### Calculating circadian measures
 
