@@ -81,3 +81,7 @@ In Terminal, run:
 export FS_LICENSE=/Users/PSYC-mcm5324/Applications/freesurfer/license.txt
 fmriprep-docker /Volumes/schnyer/Aging_DecMem/Scan_Data/BIDS/     /Volumes/schnyer/Aging_DecMem/Scan_Data/BIDS/derivatives/fmriprep/     participant -w Volumes/schnyer/Aging_DecMem/Scan_Data/BIDS/derivatives/ --notrack --ignore slicetiming -v --participant_label 30004
 ```
+
+## Heudiconv
+
+`docker run --rm -it -v /Volumes/schnyer/Aging_DecMem/Scan_Data:/base nipy/heudiconv:latest -d /base/RAW/Adm_{subject}/*/*/*.dcm -o /base/bids-test/ -f /base/bids-test/code/heuristic.py -s 40859 -c dcm2niix`
