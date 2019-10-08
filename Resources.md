@@ -2,6 +2,9 @@
 [Introduction to Git and GitHub](https://elizabeth-dupre.com/git-course/) <br>
 [Mastering Markdown](https://guides.github.com/features/mastering-markdown/)
 
+## Preregistration
+[Preregistration template](https://osf.io/byu28/) <br>
+
 ## Data Science and Statistics
 [The Turing Way](https://the-turing-way.netlify.com/introduction/introduction) <br>
 [Inferential Statistical Analysis (Python)](https://www.coursera.org/learn/inferential-statistical-analysis-python) <br>
