@@ -39,6 +39,11 @@ In Terminal, run:
 sh /Volumes/schnyer/Aging_DecMem/Scan_Data/Scripts/03_BIDS_intendedfor.sh 30004
 ```
 
+## Heudiconv
+**Alternate BIDS conversion method - CURRENTLY TESTING**
+
+`docker run --rm -it -v /Volumes/schnyer/Aging_DecMem/Scan_Data:/base nipy/heudiconv:latest -d /base/RAW/Adm_{subject}/*/*/*.dcm -o /base/bids-test/ -f /base/bids-test/code/heuristic.py -s 40859 -c dcm2niix`
+
 ## BIDS Validator
 Upload the BIDS directory to the [BIDS Validator website](http://bids-standard.github.io/bids-validator/) and check to make sure there are no errors.
 
@@ -78,10 +83,8 @@ To run fmriprep:
 
 In Terminal, run:
 ```
-export FS_LICENSE=/Users/PSYC-mcm5324/Applications/freesurfer/license.txt
-fmriprep-docker /Volumes/schnyer/Aging_DecMem/Scan_Data/BIDS/     /Volumes/schnyer/Aging_DecMem/Scan_Data/BIDS/derivatives/fmriprep/     participant -w Volumes/schnyer/Aging_DecMem/Scan_Data/BIDS/derivatives/ --notrack --ignore slicetiming -v --participant_label 30004
+export FS_LICENSE=/path/to/freesurfer/license.txt
+
+fmriprep-docker /Volumes/schnyer/Aging_DecMem/Scan_Data/BIDS/ /Volumes/schnyer/Aging_DecMem/Scan_Data/BIDS/derivatives/fmriprep/ participant -w Volumes/schnyer/Aging_DecMem/Scan_Data/BIDS/derivatives/ --notrack --ignore_slicetiming -v --participant_label 30004
 ```
-
-## Heudiconv
-
-`docker run --rm -it -v /Volumes/schnyer/Aging_DecMem/Scan_Data:/base nipy/heudiconv:latest -d /base/RAW/Adm_{subject}/*/*/*.dcm -o /base/bids-test/ -f /base/bids-test/code/heuristic.py -s 40859 -c dcm2niix`
+[Documentation available here](https://fmriprep.readthedocs.io/en/stable/)
