@@ -42,7 +42,13 @@ sh /Volumes/schnyer/Aging_DecMem/Scan_Data/Scripts/03_BIDS_intendedfor.sh 30004
 ## Heudiconv
 **Alternate BIDS conversion method - CURRENTLY TESTING**
 
-`docker run --rm -it -v /Volumes/schnyer/Aging_DecMem/Scan_Data:/base nipy/heudiconv:latest -d /base/RAW/Adm_{subject}/*/*/*.dcm -o /base/bids-test/ -f /base/bids-test/code/heuristic.py -s 40859 -c dcm2niix`
+`docker run --rm -it -v \
+/Volumes/schnyer/Aging_DecMem/Scan_Data:/base nipy/heudiconv:latest \
+-d /base/RAW/Adm_{subject}/*/*/*.dcm \
+-o /base/bids-test/ \
+-f /base/bids-test/code/heuristic.py \
+-c dcm2niix \
+-s 40859`
 
 ## BIDS Validator
 Upload the BIDS directory to the [BIDS Validator website](http://bids-standard.github.io/bids-validator/) and check to make sure there are no errors.
@@ -57,12 +63,21 @@ To run mriqc:
 Currently using a fd threshold of 0.25 mm for rsfMRI and 0.50 mm for task fMRI
 
 ```
-docker run -it --rm -v /Volumes/schnyer/Aging_DecMem/Scan_Data/BIDS/:/data:ro -v /Volumes/schnyer/Aging_DecMem/Scan_Data/MRIQC/:/out poldracklab/mriqc:0.9.10 /data /out participant --fd_thres 0.25 --no-sub -vvv --participant_label 30004 
+docker run -it --rm -v \
+/Volumes/schnyer/Aging_DecMem/Scan_Data/BIDS/:/data:ro\
+ -v /Volumes/schnyer/Aging_DecMem/Scan_Data/MRIQC/:/out \
+poldracklab/mriqc:0.9.10 /data /out participant \
+--fd_thres 0.25 --no-sub -vvv \
+--participant_label 30004 
 ```
 *Group level command*
 
 ```
-docker run -it --rm -v /Volumes/schnyer/Aging_DecMem/Scan_Data/BIDS/:/data:ro -v /Volumes/schnyer/Aging_DecMem/Scan_Data/MRIQC/:/out poldracklab/mriqc:0.9.10 /data /out group -m {T1w,bold} 
+docker run -it --rm -v \
+/Volumes/schnyer/Aging_DecMem/Scan_Data/BIDS/:/data:ro \
+/Volumes/schnyer/Aging_DecMem/Scan_Data/MRIQC/:/out \
+poldracklab/mriqc:0.9.10 \
+/data /out group -m {T1w,bold} 
 ```
 
 #### Update excel sheet with information about scan quality
@@ -70,7 +85,8 @@ Review group mriqc report and copy values to ~/Scan_Data/AgingDataProgress.xlsx
 
 ## fmriprep
 Requires [Docker](https://docs.docker.com/engine/installation/).\
-You will need to specify the path to a freesufer license file. If you do not already have a freesurfer license, you can obtain one [here](https://surfer.nmr.mgh.harvard.edu/fswiki/License).
+You will need to specify the path to a freesufer license file. 
+If you do not already have a freesurfer license, you can obtain one [here](https://surfer.nmr.mgh.harvard.edu/fswiki/License).
 
 [Installation instructions](https://fmriprep.readthedocs.io/en/stable/installation.html)
 
@@ -85,6 +101,10 @@ In Terminal, run:
 ```
 export FS_LICENSE=/path/to/freesurfer/license.txt
 
-fmriprep-docker /Volumes/schnyer/Aging_DecMem/Scan_Data/BIDS/ /Volumes/schnyer/Aging_DecMem/Scan_Data/BIDS/derivatives/fmriprep/ participant -w Volumes/schnyer/Aging_DecMem/Scan_Data/BIDS/derivatives/ --notrack --ignore_slicetiming -v --participant_label 30004
+fmriprep-docker /Volumes/schnyer/Aging_DecMem/Scan_Data/BIDS/ \
+/Volumes/schnyer/Aging_DecMem/Scan_Data/BIDS/derivatives/fmriprep/ \
+participant -w Volumes/schnyer/Aging_DecMem/Scan_Data/BIDS/derivatives/ \
+--notrack --ignore_slicetiming -v \
+--participant_label 30004
 ```
 [Documentation available here](https://fmriprep.readthedocs.io/en/stable/)
