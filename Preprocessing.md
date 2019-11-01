@@ -102,7 +102,7 @@ In Terminal, run:
 export FS_LICENSE=/Users/memlab/license.txt
 
 fmriprep-docker /Volumes/schnyer/Aging_DecMem/Scan_Data/BIDS \
-/Volumes/schnyer/Aging_DecMem/Scan_Data/BIDS/derivates \
+/Volumes/schnyer/Aging_DecMem/Scan_Data/BIDS/derivatives \
 participant --notrack --ignore slicetiming -v --skip_bids_validation \
 --participant_label 30004
 
