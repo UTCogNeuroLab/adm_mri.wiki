@@ -99,12 +99,12 @@ To run fmriprep:
 
 In Terminal, run:
 ```
-export FS_LICENSE=/path/to/freesurfer/license.txt
+export FS_LICENSE=/Users/memlab/license.txt
 
-fmriprep-docker /Volumes/schnyer/Aging_DecMem/Scan_Data/BIDS/ \
-/Volumes/schnyer/Aging_DecMem/Scan_Data/BIDS/derivatives/fmriprep/ \
-participant -w Volumes/schnyer/Aging_DecMem/Scan_Data/BIDS/derivatives/ \
---notrack --ignore slicetiming -v \
+fmriprep-docker /Volumes/schnyer/Aging_DecMem/Scan_Data/BIDS \
+/Volumes/schnyer/Aging_DecMem/Scan_Data/BIDS/derivates \
+participant --notrack --ignore slicetiming -v \
 --participant_label 30004
+
 ```
 [Documentation available here](https://fmriprep.readthedocs.io/en/stable/)
