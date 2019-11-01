@@ -135,9 +135,13 @@ export FS_LICENSE=/Users/memlab/license.txt
 
 fmriprep-docker /Volumes/schnyer/Aging_DecMem/Scan_Data/BIDS \
 /Volumes/schnyer/Aging_DecMem/Scan_Data/BIDS/derivatives \
--w /Volumes/schnyer/Aging_DecMem/Scan_Data/BIDS/derivatives/fmriprep_wf \
-participant --notrack --ignore slicetiming -v --skip_bids_validation --output-space fsaverage5 --anat-only \
+participant -w /Volumes/schnyer/Aging_DecMem/Scan_Data/BIDS/derivatives/fmriprep_wf \
+--notrack --ignore slicetiming -v --skip_bids_validation --output-spaces fsaverage5 --anat-only \
 --participant_label 30004
 
 ```
 [Documentation available here](https://fmriprep.readthedocs.io/en/stable/)
+
+##Documentation
+
+After running preprocessing, please update the status in the AgingDataProgress.xlsx sheet on the Aging_DecMem Google Drive. 
