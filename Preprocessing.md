@@ -93,22 +93,42 @@ If you do not already have a freesurfer license, you can obtain one [here](https
 To install fmriprep:
 
 ```
-pip install --user --upgrade fmriprep-docker
-```
-To run fmriprep:
+pip3 install --user --upgrade fmriprep-docker
 
-In Terminal, run:
+nano ~/.bash_profile
+
+#add these lines to ~/.bash_profile
+export PATH=$PATH:/Users/memlab/Library/Python/3.7/bin
+alias fmriprep-docker='/Users/memlab/Library/Python/3.7/bin/fmriprep-docker'
+
+#control+o
+#control+x
+```
+
+**Preparation**
+1. Make sure Docker is running.
+2. Make sure you're connected to [psyimage](http://github.com/UTCogNeuroLab/AgingStudy/wiki/Accessing-PsyImage)
+3. The fmriprep-docker path should be added to ~/.bash_profile if it isn't already. You can check this with `more ~/.bash_profile`. It should contain the following lines:
+
+```
+export PATH=$PATH:/Users/memlab/Library/Python/3.7/bin
+alias fmriprep-docker='/Users/memlab/Library/Python/3.7/bin/fmriprep-docker'
+```
+
+**Running fmriprep**
+
+Open Terminal and copy these commands:
 ```
 export FS_LICENSE=/Users/memlab/license.txt
 
 fmriprep-docker /Volumes/schnyer/Aging_DecMem/Scan_Data/BIDS \
 /Volumes/schnyer/Aging_DecMem/Scan_Data/BIDS/derivatives \
-participant --notrack --ignore slicetiming -v --skip_bids_validation \
+participant --notrack --ignore slicetiming -v --skip_bids_validation --output-space fsaverage5 \
 --participant_label 30004
 
 ```
 
-**To run Freesurfer only**
+**Running fmriprep with Freesurfer only**
 
 ```
 export FS_LICENSE=/Users/memlab/license.txt
@@ -116,7 +136,7 @@ export FS_LICENSE=/Users/memlab/license.txt
 fmriprep-docker /Volumes/schnyer/Aging_DecMem/Scan_Data/BIDS \
 /Volumes/schnyer/Aging_DecMem/Scan_Data/BIDS/derivatives \
 -w /Volumes/schnyer/Aging_DecMem/Scan_Data/BIDS/derivatives/fmriprep_wf \
-participant --notrack --ignore slicetiming -v --skip_bids_validation --anat-only --output-space fsaverage5 \
+participant --notrack --ignore slicetiming -v --skip_bids_validation --output-space fsaverage5 --anat-only \
 --participant_label 30004
 
 ```
