@@ -107,4 +107,17 @@ participant --notrack --ignore slicetiming -v --skip_bids_validation \
 --participant_label 30004
 
 ```
+
+**To run Freesurfer only**
+
+```
+export FS_LICENSE=/Users/memlab/license.txt
+
+fmriprep-docker /Volumes/schnyer/Aging_DecMem/Scan_Data/BIDS \
+/Volumes/schnyer/Aging_DecMem/Scan_Data/BIDS/derivatives \
+-w /Volumes/schnyer/Aging_DecMem/Scan_Data/BIDS/derivatives/fmriprep_wf \
+participant --notrack --ignore slicetiming -v --skip_bids_validation --anat-only --output-space fsaverage5 \
+--participant_label 30004
+
+```
 [Documentation available here](https://fmriprep.readthedocs.io/en/stable/)
