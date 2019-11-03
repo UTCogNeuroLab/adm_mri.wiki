@@ -123,7 +123,7 @@ export FS_LICENSE=/Users/memlab/license.txt
 
 fmriprep-docker /Volumes/schnyer/Aging_DecMem/Scan_Data/BIDS \
 /Volumes/schnyer/Aging_DecMem/Scan_Data/BIDS/derivatives \
-participant --notrack --ignore slicetiming -v --skip_bids_validation --output-spaces fsaverage5 \
+participant --notrack --ignore slicetiming -v --skip_bids_validation --mem_mb 8000 --output-spaces fsaverage5 \
 --participant_label 30004
 
 ```
@@ -135,7 +135,7 @@ export FS_LICENSE=/Users/memlab/license.txt
 
 fmriprep-docker /Volumes/schnyer/Aging_DecMem/Scan_Data/BIDS \
 /Volumes/schnyer/Aging_DecMem/Scan_Data/BIDS/derivatives \
-participant -w /Volumes/schnyer/Aging_DecMem/Scan_Data/BIDS/derivatives/fmriprep_wf \
+participant -w /Volumes/schnyer/Aging_DecMem/Scan_Data/BIDS/derivatives \
 --notrack --ignore slicetiming -v --skip_bids_validation --mem_mb 8000 --anat-only --output-spaces fsaverage5 --anat-only --sloppy \
 --participant_label 30004
 
