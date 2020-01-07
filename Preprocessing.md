@@ -2,33 +2,47 @@
 
 Using data collected on a Siemens Skyra 3T, we convert DICOMS to NIFTI, organize data into BIDS format, use MRIQC for quality analysis, and run fMRIprep for minimal preprocessing.
 
-The following commands are given as an example for subject number 30004.
+The following commands are given as an example for subject number 30000.
 
 Make sure subject's raw DICOM files are in ~/Scan_Data/RAW/Adm_{subject ID}
+
+
+
+## Download data from Osirix
+
+1. Download BIC scans as zip files from [Osirix](https://osirix.irc.utexas.edu:3333)
+2. Open using [Osirix Lite](https://www.osirix-viewer.com/osirix/osirix-md/download-osirix-lite/)
+3. Click **Export** and select the following options:
+* Hierarchical
+* Decompress all DICOM files
+* Patient's name
+* Accession Number
+* Series Name
+4. Save exported data to `/Volumes/schnyer/Aging_DecMem/Scan_Data/RAW/`. The subject directory should be called `Adm_{subject ID}` - make sure that this directory name is in the correct format.
 
 ## BIDS conversion with Heudiconv
 **CURRENTLY TESTING**
 
-1. Download data from Osirix to `/Volumes/schnyer/Aging_DecMem/Scan_Data/RAW/`. The subject directory should be called `Adm_{subject ID}` - make sure that this directory name is in the correct format.
+1. Run Heudiconv
 
-2. Run Heudiconv
+Open a bash shell in Terminal and type the following command, **replacing 30000 with the subject ID:**
 
-Open a bash shell in Terminal and type the following command, **replacing 40859 with the subject ID:**
-
-`docker run --rm -it -v \
+```bash
+docker run --rm -it -v \
 /Volumes/schnyer/Aging_DecMem/Scan_Data:/base nipy/heudiconv:latest \
 -d /base/RAW/Adm_{subject}/*/*/*.dcm \
--o /base/bids-test/ \
--f /base/bids-test/code/heuristic.py \
--c dcm2niix \
--s 40859`
+-o /base/BIDS \
+-f /base/BIDS/derivatives/code/heuristic.py \
+-c dcm2niix --overwrite -b \
+-s 30000
+```
 
-3. Convert fieldmaps
+2. Convert fieldmaps
 
 In Terminal, type: `python3 fix_fmaps.sh`
 You will be prompted for the participant's ID.
 
-5. Check for errors using BIDS Validator
+3. Check for errors using BIDS Validator
 Upload the BIDS directory to the [BIDS Validator website](http://bids-standard.github.io/bids-validator/) and check to make sure there are no errors.
 
 ## mriqc
@@ -40,17 +54,17 @@ To run mriqc:
 *Participant level command*\
 Currently using a fd threshold of 0.25 mm for rsfMRI and 0.50 mm for task fMRI
 
-```
+```bash
 docker run -it --rm -v \
 /Volumes/schnyer/Aging_DecMem/Scan_Data/BIDS/:/data:ro\
  -v /Volumes/schnyer/Aging_DecMem/Scan_Data/MRIQC/:/out \
 poldracklab/mriqc:0.9.10 /data /out participant \
 --fd_thres 0.25 --no-sub -vvv \
---participant_label 30004 
+--participant_label 30000 
 ```
 *Group level command*
 
-```
+```bash
 docker run -it --rm -v \
 /Volumes/schnyer/Aging_DecMem/Scan_Data/BIDS/:/data:ro \
 /Volumes/schnyer/Aging_DecMem/Scan_Data/MRIQC/:/out \
@@ -70,7 +84,7 @@ If you do not already have a freesurfer license, you can obtain one [here](https
 
 To install fmriprep:
 
-```
+```bash
 pip3 install --user --upgrade fmriprep-docker
 
 nano ~/.bash_profile
@@ -88,7 +102,7 @@ alias fmriprep-docker='/Users/memlab/Library/Python/3.7/bin/fmriprep-docker'
 2. Make sure you're connected to [psyimage](http://github.com/UTCogNeuroLab/AgingStudy/wiki/Accessing-PsyImage)
 3. The fmriprep-docker path should be added to ~/.bash_profile if it isn't already. You can check this with `more ~/.bash_profile`. It should contain the following lines:
 
-```
+```bash
 export PATH=$PATH:/Users/memlab/Library/Python/3.7/bin
 alias fmriprep-docker='/Users/memlab/Library/Python/3.7/bin/fmriprep-docker'
 ```
@@ -102,7 +116,7 @@ export FS_LICENSE=/Users/memlab/license.txt
 fmriprep-docker /Volumes/schnyer/Aging_DecMem/Scan_Data/BIDS \
 /Volumes/schnyer/Aging_DecMem/Scan_Data/BIDS/derivatives \
 participant --notrack --ignore slicetiming -v --skip_bids_validation --mem_mb 8000 --output-spaces fsaverage5 \
---participant_label 30004
+--participant_label 30000
 
 ```
 
@@ -115,7 +129,7 @@ fmriprep-docker /Volumes/schnyer/Aging_DecMem/Scan_Data/BIDS \
 /Volumes/schnyer/Aging_DecMem/Scan_Data/BIDS/derivatives \
 participant -w /Volumes/schnyer/Aging_DecMem/Scan_Data/BIDS/derivatives \
 --notrack --ignore slicetiming -v --skip_bids_validation --mem_mb 8000 --anat-only --output-spaces fsaverage5 --anat-only \
---participant_label 30004
+--participant_label 30000
 
 ```
 [Documentation available here](https://fmriprep.readthedocs.io/en/stable/)
