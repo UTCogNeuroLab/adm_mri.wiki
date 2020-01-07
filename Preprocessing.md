@@ -4,43 +4,16 @@ Using data collected on a Siemens Skyra 3T, we convert DICOMS to NIFTI, organize
 
 The following commands are given as an example for subject number 30004.
 
-Make sure subject's raw DICOM files are in ~/Scan_Data/RAW/{subject ID}
+Make sure subject's raw DICOM files are in ~/Scan_Data/RAW/Adm_{subject ID}
 
-## BIDS conversion
+## BIDS conversion with Heudiconv
+**CURRENTLY TESTING**
 
-Open Terminal and run:
+1. Download data from Osirix to `/Volumes/schnyer/Aging_DecMem/Scan_Data/RAW/`. The subject directory should be called `Adm_{subject ID}` - make sure that this directory name is in the correct format.
 
-```
-sh /Volumes/schnyer/Aging_DecMem/Scan_Data/Scripts/01_BIDS_conversion_ADM.sh 30004
-```
+2. Run Heudiconv
 
-#### Rename DICOM folders if subject had multiple fieldmaps
-
-Go to the subject's raw file directory ~/Scan_Data/RAW/{subject ID} and check for instances where there are more than 2 FIELD_MAPPING directories.\
-
-If there are more than 2, each of these FIELD_MAPPING directories will need to be renamed such that the first two corresponding to the first fieldmap are called "FIELD_MAPPING_RUN1_0004" and "FIELD_MAPPING_RUN1_0005", the second two directories corresponding to the second fieldmap are called "FIELD_MAPPING_RUN2_0015" and ""FIELD_MAPPING_RUN2_0016".\
-
-Note that the number suffixes should *not* change (these numbers given here are just for an example :) ).
-
-#### DICOM to NIFTI conversion for multiple fieldmaps
-
-In Terminal, run:
-
-```
-/Volumes/schnyer/Aging_DecMem/Scan_Data/Scripts/02_BIDS_multfmaps.sh 30004
-```
-
-#### Add "Intended for" to fieldmap json files
-This documents which functional files correspond to each fieldmap.
-
-In Terminal, run:
-
-```
-sh /Volumes/schnyer/Aging_DecMem/Scan_Data/Scripts/03_BIDS_intendedfor.sh 30004
-```
-
-## Heudiconv
-**Alternate BIDS conversion method - CURRENTLY TESTING**
+Open a bash shell in Terminal and type the following command, **replacing 40859 with the subject ID:**
 
 `docker run --rm -it -v \
 /Volumes/schnyer/Aging_DecMem/Scan_Data:/base nipy/heudiconv:latest \
@@ -50,7 +23,12 @@ sh /Volumes/schnyer/Aging_DecMem/Scan_Data/Scripts/03_BIDS_intendedfor.sh 30004
 -c dcm2niix \
 -s 40859`
 
-## BIDS Validator
+3. Convert fieldmaps
+
+In Terminal, type: `python3 fix_fmaps.sh`
+You will be prompted for the participant's ID.
+
+5. Check for errors using BIDS Validator
 Upload the BIDS directory to the [BIDS Validator website](http://bids-standard.github.io/bids-validator/) and check to make sure there are no errors.
 
 ## mriqc
