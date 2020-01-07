@@ -2,19 +2,23 @@
 
 Using data collected on a Siemens Skyra 3T, we convert DICOMS to NIFTI, organize data into BIDS format, use MRIQC for quality analysis, and run fMRIprep for minimal preprocessing.
 
-The following commands are given as an example for subject number 30000.
+## Getting started
+* Make sure you have [Docker](https://docs.docker.com/engine/installation/) installed, and the other requirements
+* After running each step, be sure to update the subject's status in the **AgingDataProgress.xlsx** sheet on the Aging_DecMem Google Drive.
 
-Make sure subject's raw DICOM files are in ~/Scan_Data/RAW/Adm_{subject ID}
+<br/>
 
-## BIDS conversion with Heudiconv
-**CURRENTLY TESTING**
+## BIDS conversion 
 
-Open a bash shell in Terminal and type the following command:
+**Convert images to BIDS format with Heudiconv**
+
+* Make sure subject's raw DICOM files are in ~/Scan_Data/RAW/Adm_{subject ID}
+* Open a bash shell in Terminal and type the following command:
 
 ```bash
 sh /Volumes/schnyer/Aging_DecMem/Scan_Data/BIDS/derivatives/code/bids_main.sh
 ```
-When prompted, enter the subject ID.
+* When prompted, enter the subject ID.
 
 This script will:
 * Use [heudiconv](https://github.com/nipy/heudiconv) to convert DICOMs to nifti format, and rename files according to the [BIDS specification](https://bids.neuroimaging.io/)
@@ -22,17 +26,32 @@ This script will:
 * Account for scans with multiple fieldmaps, and update fieldmap json files to include corresponding functional images
 * Zip raw scan directories after BIDS conversion to conserve space
 
-## Check for errors using BIDS Validator
+<br/>
+
+**Convert Behavioral Data**
+
+* Open a bash shell in Terminal and type the following command:
+
+```bash
+sh /Volumes/schnyer/Aging_DecMem/Scan_Data/Behavioral/BIDS_conversion.sh
+```
+* When prompted, enter the subject ID.
+
+<br/>
+
+**Check for errors using BIDS Validator**
+
 Upload the BIDS directory to the [BIDS Validator website](http://bids-standard.github.io/bids-validator/) and check to make sure there are no errors.
 
-## mriqc
-Requires [Docker](https://docs.docker.com/engine/installation/).\
-Documentation available [here](https://mriqc.readthedocs.io/en/stable/docker.html).
+<br/>
 
-To run mriqc:
+## MRIQC
+MRIQC is a tool used to predict the quality of scans through quality metrics and visual reports. You can read more about MRIQC[here](https://mriqc.readthedocs.io/en/stable/docker.html).
 
-*Participant level command*\
-Currently using a fd threshold of 0.25 mm for rsfMRI and 0.50 mm for task fMRI
+To run MRIQC:
+
+**Participant level command**\
+We use a FD threshold of 0.25 mm for rsfMRI and 0.50 mm for task fMRI
 
 ```bash
 docker run -it --rm -v \
@@ -40,9 +59,12 @@ docker run -it --rm -v \
  -v /Volumes/schnyer/Aging_DecMem/Scan_Data/MRIQC/:/out \
 poldracklab/mriqc:0.9.10 /data /out participant \
 --fd_thres 0.25 --no-sub -vvv \
---participant_label 30000 
+--participant_label 3XXXX 
 ```
-*Group level command*
+
+<br/>
+
+**Group level command**
 
 ```bash
 docker run -it --rm -v \
@@ -52,17 +74,14 @@ poldracklab/mriqc:0.9.10 \
 /data /out group -m {T1w,bold} 
 ```
 
-#### Update excel sheet with information about scan quality
-Review group mriqc report and copy values to ~/Scan_Data/AgingDataProgress.xlsx
+Review group mriqc report and copy values to the MRIQC sheet on ~/Scan_Data/AgingDataProgress.xlsx
 
-## fmriprep
-Requires [Docker](https://docs.docker.com/engine/installation/).\
-You will need to specify the path to a freesufer license file. 
-If you do not already have a freesurfer license, you can obtain one [here](https://surfer.nmr.mgh.harvard.edu/fswiki/License).
+<br/>
 
-[Installation instructions](https://fmriprep.readthedocs.io/en/stable/installation.html)
+## fMRIPrep
+fMRIPrep is a functional magnetic resonance imaging (fMRI) data preprocessing pipeline that is designed to provide an easily accessible, state-of-the-art interface that is robust to variations in scan acquisition protocols and that requires minimal user input, while providing easily interpretable and comprehensive error and output reporting. It performs basic processing steps (coregistration, normalization, unwarping, noise component extraction, segmentation, skullstripping etc.) providing outputs that can be easily submitted to a variety of group level analyses, including task-based or resting-state fMRI, graph theory measures, surface or volume-based statistics, etc.
 
-To install fmriprep:
+To install fMRIPrep, follow the [Installation instructions](https://fmriprep.readthedocs.io/en/stable/installation.html).
 
 ```bash
 pip3 install --user --upgrade fmriprep-docker
@@ -80,14 +99,15 @@ alias fmriprep-docker='/Users/memlab/Library/Python/3.7/bin/fmriprep-docker'
 **Preparation**
 1. Make sure Docker is running.
 2. Make sure you're connected to [psyimage](http://github.com/UTCogNeuroLab/AgingStudy/wiki/Accessing-PsyImage)
-3. The fmriprep-docker path should be added to ~/.bash_profile if it isn't already. You can check this with `more ~/.bash_profile`. It should contain the following lines:
+3. You will need to specify the path to a freesufer license file. If you do not already have a freesurfer license, you can obtain one [here](https://surfer.nmr.mgh.harvard.edu/fswiki/License).
+4. The fmriprep-docker path should be added to ~/.bash_profile if it isn't already. You can check this with `more ~/.bash_profile`. It should contain the following lines:
 
 ```bash
 export PATH=$PATH:/Users/memlab/Library/Python/3.7/bin
 alias fmriprep-docker='/Users/memlab/Library/Python/3.7/bin/fmriprep-docker'
 ```
 
-**Running fmriprep**
+**Running fMRIPrep**
 
 Open Terminal and copy these commands:
 ```
@@ -96,11 +116,13 @@ export FS_LICENSE=/Users/memlab/license.txt
 fmriprep-docker /Volumes/schnyer/Aging_DecMem/Scan_Data/BIDS \
 /Volumes/schnyer/Aging_DecMem/Scan_Data/BIDS/derivatives \
 participant --notrack --ignore slicetiming -v --skip_bids_validation --mem_mb 8000 --output-spaces fsaverage5 \
---participant_label 30000
+--participant_label 3XXXX
 
 ```
 
-**Running fmriprep with Freesurfer only**
+<br/>
+
+**Running fMRIPrep with Freesurfer only**
 
 ```
 export FS_LICENSE=/Users/memlab/license.txt
@@ -109,12 +131,8 @@ fmriprep-docker /Volumes/schnyer/Aging_DecMem/Scan_Data/BIDS \
 /Volumes/schnyer/Aging_DecMem/Scan_Data/BIDS/derivatives \
 participant -w /Volumes/schnyer/Aging_DecMem/Scan_Data/BIDS/derivatives \
 --notrack --ignore slicetiming -v --skip_bids_validation --mem_mb 8000 --anat-only --output-spaces fsaverage5 --anat-only \
---participant_label 30000
+--participant_label 3XXXX
 
 ```
 [Documentation available here](https://fmriprep.readthedocs.io/en/stable/)
 
-## Documentation
-
-After running preprocessing, please update the status in the AgingDataProgress.xlsx sheet on the Aging_DecMem Google Drive. \
-Once *all* data has been fully preprocessed for a subject, delete their subject folder in the fmriprep_wf directory.
