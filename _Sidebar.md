@@ -3,8 +3,8 @@
 
 <details>
 <summary>Actigraphy</summary>
-+ <a href='https://github.com/UTCogNeuroLab/AgingStudy/wiki/Actigraphy-analysis'>Actigraphy analysis</a> <br>
-+ <a href='https://github.com/UTCogNeuroLab/AgingStudy/wiki/Circadian-measures'>Circadian measures</a> <br>
++ <a href='https://github.com/UTCogNeuroLab/AgingStudy/wiki/Actigraphy-analysis'>Actigraphy Analysis</a> <br>
++ <a href='https://github.com/UTCogNeuroLab/AgingStudy/wiki/Circadian-measures'>Circadian Measures</a> <br>
 </details>
 
 <details>
