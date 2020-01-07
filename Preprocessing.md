@@ -6,43 +6,23 @@ The following commands are given as an example for subject number 30000.
 
 Make sure subject's raw DICOM files are in ~/Scan_Data/RAW/Adm_{subject ID}
 
-
-
-## Download data from Osirix
-
-1. Download BIC scans as zip files from [Osirix](https://osirix.irc.utexas.edu:3333)
-2. Open using [Osirix Lite](https://www.osirix-viewer.com/osirix/osirix-md/download-osirix-lite/)
-3. Click **Export** and select the following options:
-* Hierarchical
-* Decompress all DICOM files
-* Patient's name
-* Accession Number
-* Series Name
-4. Save exported data to `/Volumes/schnyer/Aging_DecMem/Scan_Data/RAW/`. The subject directory should be called `Adm_{subject ID}` - make sure that this directory name is in the correct format.
-
 ## BIDS conversion with Heudiconv
 **CURRENTLY TESTING**
 
-1. Run Heudiconv
-
-Open a bash shell in Terminal and type the following command, **replacing 30000 with the subject ID:**
+Open a bash shell in Terminal and type the following command:
 
 ```bash
-docker run --rm -it -v \
-/Volumes/schnyer/Aging_DecMem/Scan_Data:/base nipy/heudiconv:latest \
--d /base/RAW/Adm_{subject}/*/*/*.dcm \
--o /base/BIDS \
--f /base/BIDS/derivatives/code/heuristic.py \
--c dcm2niix --overwrite -b \
--s 30000
+sh /Volumes/schnyer/Aging_DecMem/Scan_Data/BIDS/derivatives/code/bids_main.sh
 ```
+When prompted, enter the subject ID.
 
-2. Convert fieldmaps
+This script will:
+* Use [heudiconv](https://github.com/nipy/heudiconv) to convert DICOMs to nifti format, and rename files according to the [BIDS specification](https://bids.neuroimaging.io/)
+* Use [pydeface](https://github.com/poldracklab/pydeface) to remove facial structure from anatomical images.
+* Account for scans with multiple fieldmaps, and update fieldmap json files to include corresponding functional images
+* Zip raw scan directories after BIDS conversion to conserve space
 
-In Terminal, type: `python3 fix_fmaps.sh`
-You will be prompted for the participant's ID.
-
-3. Check for errors using BIDS Validator
+## Check for errors using BIDS Validator
 Upload the BIDS directory to the [BIDS Validator website](http://bids-standard.github.io/bids-validator/) and check to make sure there are no errors.
 
 ## mriqc
