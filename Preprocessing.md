@@ -110,7 +110,7 @@ alias fmriprep-docker='/Users/memlab/Library/Python/3.7/bin/fmriprep-docker'
 **Running fMRIPrep**
 
 Open Terminal and copy these commands:
-```
+```bash
 export FS_LICENSE=/Users/memlab/license.txt
 
 fmriprep-docker /Volumes/schnyer/Aging_DecMem/Scan_Data/BIDS \
@@ -124,7 +124,7 @@ participant --notrack --ignore slicetiming -v --skip_bids_validation --mem_mb 80
 
 **Running fMRIPrep with Freesurfer only**
 
-```
+```bash
 export FS_LICENSE=/Users/memlab/license.txt
 
 fmriprep-docker /Volumes/schnyer/Aging_DecMem/Scan_Data/BIDS \
@@ -134,5 +134,14 @@ participant -w /Volumes/schnyer/Aging_DecMem/Scan_Data/BIDS/derivatives \
 --participant_label 3XXXX
 
 ```
+**Update 1/21/2020** <br>
+
+Because we are using fmriprep version 1.5.0, you will see the following error message: <br>
+
+WARNING: Version 1.5.0 of fMRIPrep (current) has been FLAGGED
+(reason: Nipype unstable).
+
+There will be a delay, but fmriprep should eventually continue to run. If it errors out, please contact the lab manager.
+
 [Documentation available here](https://fmriprep.readthedocs.io/en/stable/)
 
