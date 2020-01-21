@@ -98,7 +98,7 @@ alias fmriprep-docker='/Users/memlab/Library/Python/3.7/bin/fmriprep-docker'
 
 **Preparation**
 1. Make sure Docker is running.
-2. Make sure you're connected to [psyimage](http://github.com/UTCogNeuroLab/AgingStudy/wiki/Accessing-PsyImage)
+2. Make sure you're connected to [psyimage](http://github.com/UTCogNeuroLab/AgingStudy/wiki/Accessing-PsyImage) and are in the **schnyer** directory.
 3. You will need to specify the path to a freesufer license file. If you do not already have a freesurfer license, you can obtain one [here](https://surfer.nmr.mgh.harvard.edu/fswiki/License).
 4. The fmriprep-docker path should be added to ~/.bash_profile if it isn't already. You can check this with `more ~/.bash_profile`. It should contain the following lines:
 
