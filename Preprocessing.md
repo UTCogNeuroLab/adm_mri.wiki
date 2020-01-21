@@ -149,8 +149,9 @@ There will be a delay, but fMRIPrep should eventually continue to run. If it err
 
 1. Delete **only** that subject's folder from within the /Volumes/schnyer/Aging_DecMem/Scan_Data/BIDS/derivatives/freesurfer directory.
 2. Delete **only** that subject's folder and html report from within the /Volumes/schnyer/Aging_DecMem/Scan_Data/BIDS/derivatives/fmriprep_wf directory.
-3. Enter the same fmriprep command as above and update status on the **AgingDataProgress.xlsx** sheet on the Aging_DecMem Google Drive.
-4. If error persists, contact the lab manager.
+3. Delete **only** that subject's folder and html report from within the /Volumes/schnyer/Aging_DecMem/Scan_Data/BIDS/derivatives/fmriprep directory.
+4. Enter the same fmriprep command as above and update status on the **AgingDataProgress.xlsx** sheet on the Aging_DecMem Google Drive.
+5. If error persists, contact the lab manager.
 
 [Documentation available here](https://fmriprep.readthedocs.io/en/stable/)
 
