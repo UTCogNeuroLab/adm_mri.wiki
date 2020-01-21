@@ -148,7 +148,7 @@ There will be a delay, but fMRIPrep should eventually continue to run. If it err
 **How To Re-Run Freesurfer on Subjects with Errors**
 
 1. Delete **only** that subject's folder from within the /Volumes/schnyer/Aging_DecMem/Scan_Data/BIDS/derivatives/freesurfer directory.
-2. Delete **only** that subject's folder and report from within the /Volumes/schnyer/Aging_DecMem/Scan_Data/BIDS/derivatives/fmriprep_wf directory.
+2. Delete **only** that subject's folder and html report from within the /Volumes/schnyer/Aging_DecMem/Scan_Data/BIDS/derivatives/fmriprep_wf directory.
 3. Enter the same fmriprep command as above and update status on the **AgingDataProgress.xlsx** sheet on the Aging_DecMem Google Drive.
 4. If error persists, contact the lab manager.
 
