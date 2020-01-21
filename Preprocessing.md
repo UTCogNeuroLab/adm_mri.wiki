@@ -134,16 +134,23 @@ participant -w /Volumes/schnyer/Aging_DecMem/Scan_Data/BIDS/derivatives \
 --participant_label 3XXXX
 
 ```
-**Update 1/21/2020** <br>
+**Important Note About fMRIPrep 1.5.0** <br>
 
-Because we are using fmriprep version 1.5.0, you will see the following error message: <br>
+Because we are using fMRIPrep version 1.5.0, you will see the following error message: <br>
 
 WARNING: Version 1.5.0 of fMRIPrep (current) has been FLAGGED
 (reason: Nipype unstable). <br>
 That means some severe flaw was found in it and we strongly
 discourage its usage. <br>
 
-There will be a delay, but fmriprep should eventually continue to run. If it errors out, please contact the lab manager.
+There will be a delay, but fMRIPrep should eventually continue to run. If it errors out, please contact the lab manager.
+
+**How To Re-Run Freesurfer on Subjects with Errors**
+
+1. Delete **only** that subject's folder from within the /Volumes/schnyer/Aging_DecMem/Scan_Data/BIDS/derivatives/freesurfer directory.
+2. Delete **only** that subject's folder and report from within the /Volumes/schnyer/Aging_DecMem/Scan_Data/BIDS/derivatives/fmriprep_wf directory.
+3. Enter the same fmriprep command as above and update status on the **AgingDataProgress.xlsx** sheet on the Aging_DecMem Google Drive.
+4. If error persists, contact the lab manager.
 
 [Documentation available here](https://fmriprep.readthedocs.io/en/stable/)
 
