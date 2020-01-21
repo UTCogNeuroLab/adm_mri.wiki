@@ -139,7 +139,9 @@ participant -w /Volumes/schnyer/Aging_DecMem/Scan_Data/BIDS/derivatives \
 Because we are using fmriprep version 1.5.0, you will see the following error message: <br>
 
 WARNING: Version 1.5.0 of fMRIPrep (current) has been FLAGGED
-(reason: Nipype unstable).
+(reason: Nipype unstable). <br>
+That means some severe flaw was found in it and we strongly
+discourage its usage. <br>
 
 There will be a delay, but fmriprep should eventually continue to run. If it errors out, please contact the lab manager.
 
