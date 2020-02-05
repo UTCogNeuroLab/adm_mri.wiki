@@ -128,8 +128,7 @@ participant --notrack --ignore slicetiming -v --skip_bids_validation --mem_mb 80
 export FS_LICENSE=/Users/memlab/license.txt
 
 fmriprep-docker /Volumes/schnyer/Aging_DecMem/Scan_Data/BIDS \
-/Volumes/schnyer/Aging_DecMem/Scan_Data/BIDS/derivatives \
-participant -w /Volumes/schnyer/Aging_DecMem/Scan_Data/BIDS/derivatives \
+/Volumes/schnyer/Aging_DecMem/Scan_Data/BIDS/derivatives participant \
 --notrack --ignore slicetiming -v --skip_bids_validation --mem_mb 8000 --anat-only --output-spaces fsaverage5 --anat-only \
 --participant_label 3XXXX
 
