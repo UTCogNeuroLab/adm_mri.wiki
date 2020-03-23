@@ -8,7 +8,7 @@
 ## Data Science and Statistics
 [The Turing Way](https://the-turing-way.netlify.com/introduction/introduction) <br>
 [Inferential Statistical Analysis (Python)](https://www.coursera.org/learn/inferential-statistical-analysis-python) <br>
-[Statistics with R Specialization](https://www.coursera.org/specializations/statistics)
+[Statistics with R Specialization](https://www.coursera.org/specializations/statistics) <br>
 [Pirate's Guide to R](https://bookdown.org/ndphillips/YaRrr/)
 
 ## Data Visualization
