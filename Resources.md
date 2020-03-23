@@ -9,6 +9,7 @@
 [The Turing Way](https://the-turing-way.netlify.com/introduction/introduction) <br>
 [Inferential Statistical Analysis (Python)](https://www.coursera.org/learn/inferential-statistical-analysis-python) <br>
 [Statistics with R Specialization](https://www.coursera.org/specializations/statistics)
+[Pirate's Guide to R](https://bookdown.org/ndphillips/YaRrr/)
 
 ## Data Visualization
 [Data Visualization with Python](https://github.com/KirstieJane/NH19-Visualization)
