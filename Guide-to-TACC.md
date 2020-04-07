@@ -14,10 +14,10 @@ From TACC to local: <br>
 You can also use Globus for transferring files to and from TACC.
 
 ## Submit jobs
-[Example launch script](https://github.com/UTCogNeuroLab/AgingStudy/blob/master/mri/fmriprep_launch.sh) <br>
+[Example launch script](https://github.com/UTCogNeuroLab/aging-study/blob/master/mri/tacc_files/fmriprep_launch.sh) <br>
 This will write multiple job submission files
 
-[Example job script](https://github.com/UTCogNeuroLab/AgingStudy/blob/master/mri/fmr_40779) <br>
+[Example job script](https://github.com/UTCogNeuroLab/aging-study/blob/master/mri/tacc_files/fmr_40779) <br>
 This is an example of the submission file.
 
 To submit a job to the queue from a login node, use the command: <br>
