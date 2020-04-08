@@ -39,7 +39,7 @@ You will need your tacc login credentials and phone authentication.
 ## On TACC:
 1. Set environment variables in bash profile on TACC:
 
-`nano ~/.bashrc`
+`nano ~/.bashrc` <br>
 Ctrl+O, Ctrl+X
 
 2. Create a job submission script to submit Freesurfer jobs:
