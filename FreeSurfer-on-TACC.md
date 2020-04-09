@@ -111,7 +111,6 @@ On TACC:
     Use a launch script to create a job for each subject containing the following code at the end:
 
     ```bash
-    module load tacc-singularity
     recon-all -s sub-{subject} -i $SUBJECTS_DIR/sub-{subject}/anat/sub-{subject}-MPRAGE_T1w.nii.gz -all
     ```
 
