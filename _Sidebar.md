@@ -11,7 +11,7 @@
 <summary>Imaging</summary>
 + <a href='https://github.com/UTCogNeuroLab/AgingStudy/wiki/Using-Osirix-to-Download-Scan-Data'>Using Osirix to Download Scan Data</a> <br>
 + <a href='https://github.com/UTCogNeuroLab/AgingStudy/wiki/Preprocessing'>Preprocessing</a> <br>
-+ <a href='https://github.com/UTCogNeuroLab/aging-study/wiki/Freesufer-on-TACC'>Freesurfer on TACC</a> <br>
++ <a href='https://github.com/UTCogNeuroLab/aging-study/wiki/FreeSurfer-on-TACC'>Freesurfer on TACC</a> <br>
 + <a href='https://github.com/UTCogNeuroLab/aging-study/wiki/DTI-QA'>DTI QA</a> <br>
 </details>
 
