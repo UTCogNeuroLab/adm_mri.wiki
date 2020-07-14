@@ -27,5 +27,5 @@ Remove a file from the tracked files <br>
 To permanently ignore a file so that git does not track it and changes are not pushed to GitHub, edit the .gitignore file in the main directory <br>
 `nano .gitignore` <br>
 
-To fetch the most recent changes to an upstream branch:
+To fetch the most recent changes to an upstream branch: <br>
 `git pull upstream master`
